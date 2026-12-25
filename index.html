@@ -29,7 +29,7 @@
 <button class="music" id="musicBtn" onclick="toggleMusic()">♫ PLAY MUSIC</button><audio id="song" src="/song.mp3" loop preload="none"></audio>
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)this.classList.remove('show')"><button onclick="document.getElementById('lightbox').classList.remove('show')">CLOSE ✕</button><img id="lightboxImg" alt="Selected wedding memory"></div>
 <script>
-function openInvite(){document.getElementById('intro').classList.add('hide')}
+async function openInvite(){document.getElementById('intro').classList.add('hide');const b=document.getElementById('musicBtn');try{await song.play();b.textContent='Ⅱ PAUSE MUSIC'}catch(e){b.textContent='♫ PLAY MUSIC'}}
 const wedding=new Date('2027-04-11T10:30:00+05:30');
 function tick(){let d=wedding-new Date();if(d<=0){document.getElementById('count-message').textContent='Today is the day! Thank you for celebrating with us.';['days','hours','minutes','seconds'].forEach(x=>document.getElementById(x).textContent='0');return}let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','minutes','seconds'].forEach((x,i)=>document.getElementById(x).textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
 function calendar(title,start,end,location){let ics='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART;TZID=Asia/Kolkata:'+start+'\nDTEND;TZID=Asia/Kolkata:'+end+'\nSUMMARY:'+title+'\nLOCATION:'+location+'\nEND:VEVENT\nEND:VCALENDAR';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=title.toLowerCase().replaceAll(' ','-')+'.ics';a.click();URL.revokeObjectURL(a.href)}
