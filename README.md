@@ -12,11 +12,11 @@ Import this repository into Vercel. Framework preset: **Other**. Build command: 
 
 ## Add original media
 Place the supplied files at these exact paths:
-- `images/camera.png`
-- `images/front.webp`
-- `images/goldwin-our-story.jpg`
-- `images/memory.webp`
-- `audio/song.mp3`
+- `camera.png`
+- `front.webp`
+- `goldwin-our-story.jpg`
+- `memory.webp`
+- `song.mp3`
 
 The site gracefully hides missing photos and reports when the music file is unavailable. Do not upload copyrighted music unless you have permission.
 
